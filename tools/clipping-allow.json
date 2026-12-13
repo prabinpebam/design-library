@@ -378,6 +378,12 @@
       "selector": "::view-transition-group(*.dl-rounded)",
       "kind": "transient clip",
       "reason": "Motion: a rounded element's view-transition snapshot keeps its corners only while it moves; nothing is clipped at rest"
+    },
+    {
+      "file": "packages/core/css/compounds/navigation.css",
+      "selector": "[data-dl='navigation'][data-rail] > [data-dl-part='groups']",
+      "kind": "visually hidden",
+      "reason": "Rail: the group titles still name their lists and a page's name stays its link's accessible name; the hairline and the hint show them"
     }
   ],
   "scrollRegions": [

@@ -107,7 +107,8 @@
   "libraryPage": "https://prabinpebam.github.io/design-library/#/tooltip",
   "usedBy": [
     "Button",
-    "MenuButton"
+    "MenuButton",
+    "Navigation"
   ],
   "principles": [
     "elevation",

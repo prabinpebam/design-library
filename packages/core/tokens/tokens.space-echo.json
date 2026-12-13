@@ -1105,6 +1105,11 @@
         "$value": "{space.inset-sm}",
         "$description": "Inside each item, either side of its words; the fill reaches the item's edges (echoed for space contexts)"
       },
+      "rail-group-gap": {
+        "$type": "dimension",
+        "$value": "{space.stack-item}",
+        "$description": "Rail: on each side of the hairline between two groups, which replaces the group titles and their larger gap (echoed for space contexts)"
+      },
       "summary-gap": {
         "$type": "dimension",
         "$value": "{space.inline-pair}",

@@ -12,6 +12,13 @@ export interface AppLayoutProps extends DataAttributes {
   sidebarOpen: boolean;
   /** The sidebar toggle in the header was pressed. */
   onSidebarToggle: () => void;
+  /**
+   * `full` (default): the sidebar at its width. `rail`: as narrow as its content (a Navigation with `rail`), beside a
+   * work surface; it stays docked in a narrow window instead of floating.
+   */
+  sidebarMode?: 'full' | 'rail';
+  /** Pinned to the sidebar's bottom, outside its scroller: the system's status, the account. */
+  sidebarFooter?: ReactNode;
   /** The header after the toggle: where you are (Breadcrumbs) or the view's controls. */
   header?: ReactNode;
   /** The header's end: search, the main action, the account. */
@@ -43,14 +50,14 @@ export interface AppLayoutProps extends DataAttributes {
  * to the toggle.
  * @key Escape: closes the floating sidebar
  */
-export function AppLayout({ sidebar, sidebarLabel = 'Navigation', sidebarOpen, onSidebarToggle, header, headerEnd, head, children, label, aside, asideLabel = 'Details', width = 'column', height = 'fill', ...data }: AppLayoutProps) {
+export function AppLayout({ sidebar, sidebarLabel = 'Navigation', sidebarOpen, onSidebarToggle, sidebarMode = 'full', sidebarFooter, header, headerEnd, head, children, label, aside, asideLabel = 'Details', width = 'column', height = 'fill', ...data }: AppLayoutProps) {
   const sidebarId = useId();
   const root = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLSpanElement>(null);
 
   // Below 48 rem of its own width (the stylesheet's container query) the open sidebar floats; Escape closes it then.
   useEffect(() => {
-    if (!sidebarOpen) return;
+    if (!sidebarOpen || sidebarMode === 'rail') return;
     const close = (event: KeyboardEvent) => {
       const el = root.current;
       if (event.key !== 'Escape' || !el || el.clientWidth >= parseFloat(getComputedStyle(document.documentElement).fontSize) * 48) return;
@@ -59,15 +66,16 @@ export function AppLayout({ sidebar, sidebarLabel = 'Navigation', sidebarOpen, o
     };
     document.addEventListener('keydown', close);
     return () => document.removeEventListener('keydown', close);
-  }, [sidebarOpen, onSidebarToggle]);
+  }, [sidebarOpen, sidebarMode, onSidebarToggle]);
 
   return (
-    <div ref={root} {...data} data-dl="app-layout" data-sidebar={sidebarOpen ? 'open' : 'closed'} data-height={height} data-width={width}>
+    <div ref={root} {...data} data-dl="app-layout" data-sidebar={sidebarOpen ? sidebarMode === 'rail' ? 'rail' : 'open' : 'closed'} data-height={height} data-width={width}>
       {/* The sidebar is app chrome (Q97): the compact density context, small text and tighter corners. */}
       <aside id={sidebarId} data-dl-part="sidebar" data-density="compact" aria-label={sidebarLabel} hidden={!sidebarOpen}>
         <ScrollArea data-dl-part="sidebar-list">
           <div data-dl-part="sidebar-content">{sidebar}</div>
         </ScrollArea>
+        {sidebarFooter && <div data-dl-part="sidebar-footer">{sidebarFooter}</div>}
       </aside>
       <div data-dl-part="main">
         <header data-dl-part="header">

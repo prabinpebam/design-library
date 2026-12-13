@@ -1,6 +1,9 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useRef, useState, type ReactNode } from 'react';
 import { Heading } from '../fundamentals/Heading';
+import { Badge } from '../fundamentals/Badge';
 import { Icon } from '../fundamentals/Icon';
+import { useHint } from '../fundamentals/Tooltip';
+import type { IconName } from '../../icons/icons';
 import type { DataAttributes } from '../types';
 
 /** One destination in the navigation. */
@@ -11,6 +14,12 @@ export interface NavigationItem {
   label: string;
   /** Where it goes: a URL or an in-app route. */
   href: string;
+  /** A leading glyph. Needed in a `rail`, where it stands for the page; elsewhere it's optional and decorative. */
+  icon?: IconName;
+  /** A count after the name (things waiting there). Hidden at 0. */
+  count?: number;
+  /** The count in words for assistive technology: "43 tasks". Defaults to the number. */
+  countLabel?: string;
 }
 
 /**
@@ -54,9 +63,41 @@ export interface NavigationProps extends DataAttributes {
   fallbackLabel?: string;
   /** Called with an item's `id` when the person follows it, for apps that route on the client. The link still follows its `href`. */
   onNavigate?: (id: string) => void;
+  /**
+   * Icons only, for a narrow sidebar beside a work surface (an editor's canvas): each page shows its `icon`, its name
+   * is its accessible name and its hint (beside it, on hover and keyboard focus), a count pins to the icon's corner, and
+   * the group titles give way to one hairline between groups (they still name the lists). Pages only, no families.
+   */
+  rail?: boolean;
 }
 
 const isFamily = (entry: NavigationItem | NavigationFamily): entry is NavigationFamily => 'items' in entry;
+
+/** One page: its icon, name and count; in a rail the icon alone, the name as its hint beside it. */
+function NavigationLink({ item, current, rail, onNavigate }: { item: NavigationItem; current: boolean; rail: boolean; onNavigate?: (id: string) => void }) {
+  const anchor = useRef<HTMLAnchorElement>(null);
+  const hint = useHint(anchor, item.label, { side: 'end', enabled: rail });
+  const counted = !!item.count && item.count > 0;
+  const countLabel = item.countLabel ?? String(item.count);
+  return (
+    <li>
+      <a
+        ref={anchor}
+        href={item.href}
+        data-dl-part="item"
+        aria-current={current ? 'page' : undefined}
+        aria-label={rail ? (counted ? `${item.label}, ${countLabel}` : item.label) : undefined}
+        onClick={onNavigate && (() => onNavigate(item.id))}
+        {...(rail ? hint.handlers : {})}
+      >
+        {item.icon && <Icon name={item.icon} size="sm" />}
+        <span data-dl-part="label">{item.label}</span>
+        {counted && <Badge kind="count" count={item.count} label={countLabel} size="s" />}
+        {hint.tip}
+      </a>
+    </li>
+  );
+}
 
 /** Every family around the page `current`, outermost first: open them all so the person can see where they are. */
 export function familyPathOf(groups: NavigationGroup[], current: string | undefined): string[] {
@@ -98,12 +139,13 @@ const pagesIn = (entries: (NavigationItem | NavigationFamily)[]): NavigationItem
  * item carries `aria-current="page"` and keeps an outline in forced colours, so it is never shown by colour alone.
  * Items and family buttons keep a 44 px target, a gap between them so two fills never touch, the same geometry on
  * hover, press and focus, and room for an unclipped focus ring. Collapsed, it is one native disclosure whose summary
- * names the current page.
+ * names the current page. In a rail each page is its icon alone: the name is the link's accessible name (with its count)
+ * and its hint beside it on hover and keyboard focus; the group titles stay as hidden headings naming the lists.
  * @key Tab: moves through the items and family buttons in reading order
  * @key Enter: follows the focused item
  * @key Enter / Space: opens or closes the focused family, or the collapsed disclosure from its summary
  */
-export function Navigation({ groups, current, expanded, onExpandedChange, headingLevel = 2, collapsed = false, open = false, onOpenChange, fallbackLabel = 'Pages', onNavigate, ...data }: NavigationProps) {
+export function Navigation({ groups, current, expanded, onExpandedChange, headingLevel = 2, collapsed = false, open = false, onOpenChange, fallbackLabel = 'Pages', onNavigate, rail = false, ...data }: NavigationProps) {
   const base = useId();
   const [own, setOwn] = useState<string[]>(() => familyPathOf(groups, current));
   const opened = expanded ?? own;
@@ -113,13 +155,7 @@ export function Navigation({ groups, current, expanded, onExpandedChange, headin
     onExpandedChange?.(next);
   };
   const currentItem = groups.flatMap((g) => pagesIn(g.items)).find((i) => i.id === current);
-  const link = (i: NavigationItem) => (
-    <li key={i.id}>
-      <a href={i.href} data-dl-part="item" aria-current={i.id === current ? 'page' : undefined} onClick={onNavigate && (() => onNavigate(i.id))}>
-        {i.label}
-      </a>
-    </li>
-  );
+  const link = (i: NavigationItem) => <NavigationLink key={i.id} item={i} current={i.id === current} rail={rail} onNavigate={onNavigate} />;
   const entry = (e: NavigationItem | NavigationFamily, scope: string): ReactNode => {
     if (!isFamily(e)) return link(e);
     const isOpen = opened.includes(e.id);
@@ -151,8 +187,8 @@ export function Navigation({ groups, current, expanded, onExpandedChange, headin
     </div>
   );
   return (
-    <div {...data} data-dl="navigation">
-      {collapsed ? (
+    <div {...data} data-dl="navigation" data-rail={rail || undefined}>
+      {collapsed && !rail ? (
         <details data-dl-part="disclosure" open={open} onToggle={(e) => onOpenChange?.(e.currentTarget.open)}>
           <summary>
             <Icon name="chevron-down" size="sm" />
