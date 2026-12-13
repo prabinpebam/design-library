@@ -85,6 +85,26 @@ const nested: NavigationGroup[] = [
   },
 ];
 
+const withIcons: NavigationGroup[] = [
+  {
+    id: 'work',
+    title: 'Work',
+    items: [
+      { id: 'inbox', label: 'Inbox', href: '#/navigation', icon: 'comment', count: 12, countLabel: '12 unread' },
+      { id: 'board', label: 'Board', href: '#/navigation', icon: 'board' },
+      { id: 'files', label: 'Files', href: '#/navigation', icon: 'file' },
+    ],
+  },
+  {
+    id: 'reference',
+    title: 'Reference',
+    items: [
+      { id: 'people', label: 'People', href: '#/navigation', icon: 'people' },
+      { id: 'settings', label: 'Settings', href: '#/navigation', icon: 'settings' },
+    ],
+  },
+];
+
 /** The current item follows a press; every item links to this page, so the example can be tried in place. */
 function Live({ initial, ...rest }: Omit<NavigationProps, 'current'> & { initial: string }) {
   const [current, setCurrent] = useState(initial);
@@ -137,6 +157,18 @@ export default {
       description: 'One disclosure that names the page you’re on. Open it to see every page; choosing one closes it.',
       code: `<Navigation groups={tiers} current={page} collapsed open={open} onOpenChange={setOpen} onNavigate={setPage} />`,
       render: () => <Live groups={tiers} initial="button" collapsed />,
+    },
+    {
+      title: 'Icons and a count',
+      description: 'An icon before each name and a count at the end of the one item with things waiting. The icon is decorative here; the name and the count’s words are read.',
+      code: `<Navigation groups={[{ id: 'work', title: 'Work', items: [{ id: 'inbox', label: 'Inbox', href, icon: 'comment', count: 12, countLabel: '12 unread' }] }]} />`,
+      render: () => <Live groups={withIcons} initial="board" />,
+    },
+    {
+      title: 'Rail, beside a work surface',
+      description: 'Icons only, for a sidebar that must give an editor’s canvas its width. Hover or Tab to an icon: its name shows beside it. A hairline replaces the group titles; the count pins to the icon’s corner.',
+      code: `<Navigation groups={groups} current={page} onNavigate={setPage} rail />`,
+      render: () => <Live groups={withIcons} initial="board" rail />,
     },
   ],
 } satisfies StoryFile;

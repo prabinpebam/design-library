@@ -187,6 +187,7 @@
     "Board",
     "ColourField",
     "MediaPlayer",
+    "Navigation",
     "Notifications",
     "PageHeader",
     "Tabs"

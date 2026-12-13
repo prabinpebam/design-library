@@ -103,6 +103,51 @@
     }
   }
 
+  /* A page's icon sits before its name, a family chevron's distance away; a count sits at the page's end. */
+  [data-dl='navigation'] > [data-dl-part='groups'] > [data-dl-part='group'] > [data-dl-part='items'] > li > [data-dl-part='item'] {
+    gap: var(--c-navigation-summary-gap);
+  }
+
+  [data-dl='navigation'] > [data-dl-part='groups'] > [data-dl-part='group'] > [data-dl-part='items'] > li > [data-dl-part='item'] > [data-dl='badge'] {
+    margin-inline-start: auto;
+  }
+
+  /* Rail: icons only. The name stays the link's accessible name and shows as its hint; the count pins to the icon's
+     corner; the group titles stay for assistive technology but give way to one hairline between groups. Same 44 px
+     target and the same fills as the full list. */
+  [data-dl='navigation'][data-rail] > [data-dl-part='groups'] {
+    gap: var(--c-navigation-rail-group-gap);
+  }
+
+  [data-dl='navigation'][data-rail] > [data-dl-part='groups'] > [data-dl-part='group'] + [data-dl-part='group'] {
+    padding-block-start: var(--c-navigation-rail-group-gap);
+    border-block-start: var(--border-hairline) solid var(--color-border);
+  }
+
+  [data-dl='navigation'][data-rail] > [data-dl-part='groups'] > [data-dl-part='group'] > [data-dl='heading'],
+  [data-dl='navigation'][data-rail] > [data-dl-part='groups'] > [data-dl-part='group'] > [data-dl-part='items'] > li > [data-dl-part='item'] > [data-dl-part='label'] {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  [data-dl='navigation'][data-rail] > [data-dl-part='groups'] > [data-dl-part='group'] > [data-dl-part='items'] > li > [data-dl-part='item'] {
+    position: relative;
+    justify-content: center;
+    min-inline-size: var(--c-navigation-item-size);
+    padding-inline: 0;
+  }
+
+  [data-dl='navigation'][data-rail] > [data-dl-part='groups'] > [data-dl-part='group'] > [data-dl-part='items'] > li > [data-dl-part='item'] > [data-dl='badge'] {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    margin: 0;
+  }
+
   /* Collapsed: one native disclosure whose summary names the current page. */
   [data-dl='navigation'] [data-dl-part='disclosure'] > summary {
     display: flex;

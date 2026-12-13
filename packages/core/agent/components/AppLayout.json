@@ -47,6 +47,17 @@
           "description": "The sidebar toggle in the header was pressed."
         },
         {
+          "name": "sidebarMode",
+          "type": "'full' | 'rail'",
+          "default": "'full'",
+          "description": "`full` (default): the sidebar at its width. `rail`: as narrow as its content (a Navigation with `rail`), beside a work surface; it stays docked in a narrow window instead of floating."
+        },
+        {
+          "name": "sidebarFooter",
+          "type": "ReactNode",
+          "description": "Pinned to the sidebar's bottom, outside its scroller: the system's status, the account."
+        },
+        {
           "name": "header",
           "type": "ReactNode",
           "description": "The header after the toggle: where you are (Breadcrumbs) or the view's controls."

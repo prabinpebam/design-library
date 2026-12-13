@@ -679,6 +679,7 @@
   --c-navigation-item-radius: var(--radius-md);
   --c-navigation-summary-gap: var(--space-inline-pair);
   --c-navigation-chevron: var(--size-icon-sm);
+  --c-navigation-rail-group-gap: var(--space-stack-item);
   --c-title-bar-gap: var(--space-inline-group);
   --c-title-bar-row-gap: var(--space-stack-item);
   --c-title-bar-brand-size: var(--size-target-dense);
@@ -1694,6 +1695,7 @@
   --c-navigation-group-gap: var(--space-stack-section);
   --c-navigation-item-gap: var(--space-stack-row);
   --c-navigation-item-padding-inline: var(--space-inset-sm);
+  --c-navigation-rail-group-gap: var(--space-stack-item);
   --c-navigation-summary-gap: var(--space-inline-pair);
   --c-navigation-title-gap: var(--space-stack-item);
   --c-notifications-content-gap: var(--space-inline-item);
@@ -1975,6 +1977,7 @@
   --c-navigation-group-gap: var(--space-stack-section);
   --c-navigation-item-gap: var(--space-stack-row);
   --c-navigation-item-padding-inline: var(--space-inset-sm);
+  --c-navigation-rail-group-gap: var(--space-stack-item);
   --c-navigation-summary-gap: var(--space-inline-pair);
   --c-navigation-title-gap: var(--space-stack-item);
   --c-notifications-content-gap: var(--space-inline-item);
@@ -2256,6 +2259,7 @@
   --c-navigation-group-gap: var(--space-stack-section);
   --c-navigation-item-gap: var(--space-stack-row);
   --c-navigation-item-padding-inline: var(--space-inset-sm);
+  --c-navigation-rail-group-gap: var(--space-stack-item);
   --c-navigation-summary-gap: var(--space-inline-pair);
   --c-navigation-title-gap: var(--space-stack-item);
   --c-notifications-content-gap: var(--space-inline-item);
@@ -2537,6 +2541,7 @@
   --c-navigation-group-gap: var(--space-stack-section);
   --c-navigation-item-gap: var(--space-stack-row);
   --c-navigation-item-padding-inline: var(--space-inset-sm);
+  --c-navigation-rail-group-gap: var(--space-stack-item);
   --c-navigation-summary-gap: var(--space-inline-pair);
   --c-navigation-title-gap: var(--space-stack-item);
   --c-notifications-content-gap: var(--space-inline-item);
